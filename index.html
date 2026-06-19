@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monopoly Secret Bank</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Classic Board Game Money Tracker</p>
+        <h1>Monopoly Secret Bank</h1>
+        <p class="subtitle">Private balances, banker-only payments, and a full transaction log.</p>
+      </div>
+      <div class="bank-badge">$</div>
+    </header>
+
+    <main>
+      <section id="setupCard" class="card setup-card">
+        <h2>First-time setup</h2>
+        <p>Paste your Supabase project details once. These are saved only on this device.</p>
+        <label>Supabase URL
+          <input id="supabaseUrl" placeholder="https://xxxxx.supabase.co" />
+        </label>
+        <label>Supabase anon key
+          <input id="supabaseKey" placeholder="eyJhbGciOi..." />
+        </label>
+        <button id="saveConfigBtn" class="primary">Save setup</button>
+      </section>
+
+      <section id="homeCard" class="card hidden">
+        <div class="top-row">
+          <h2>Join game</h2>
+          <button id="changeConfigBtn" class="ghost">Change setup</button>
+        </div>
+        <label>Game code
+          <input id="gameCode" maxlength="12" placeholder="Example: FAMILY1" />
+        </label>
+        <div class="grid two">
+          <button id="bankerLoginBtn" class="primary">Banker Login</button>
+          <button id="playerLoginBtn" class="secondary">Player Login</button>
+        </div>
+        <hr />
+        <h3>Create new game</h3>
+        <label>New game code
+          <input id="newGameCode" maxlength="12" placeholder="Example: GAME2026" />
+        </label>
+        <label>Banker PIN
+          <input id="newBankerPin" type="password" placeholder="Create banker PIN" />
+        </label>
+        <label>Starting money per player
+          <input id="startingMoney" type="number" value="1500" />
+        </label>
+        <label>Players, one per line. Add PIN after comma.
+          <textarea id="playersText" rows="6">Manjot,1111
+Player 2,2222
+Player 3,3333
+Player 4,4444</textarea>
+        </label>
+        <button id="createGameBtn" class="primary wide">Create game</button>
+      </section>
+
+      <section id="loginCard" class="card hidden">
+        <button class="ghost backBtn">← Back</button>
+        <h2 id="loginTitle">Login</h2>
+        <label>PIN
+          <input id="pinInput" type="password" inputmode="numeric" />
+        </label>
+        <label id="playerSelectWrap" class="hidden">Player
+          <select id="playerSelect"></select>
+        </label>
+        <button id="confirmLoginBtn" class="primary wide">Open</button>
+      </section>
+
+      <section id="bankerCard" class="card hidden">
+        <div class="top-row">
+          <div>
+            <p class="eyebrow">Banker Control</p>
+            <h2 id="bankerGameName">Game</h2>
+          </div>
+          <button class="ghost logoutBtn">Logout</button>
+        </div>
+        <div class="notice">Only the banker can create payments. Every payment is saved in history.</div>
+        <div class="grid two">
+          <label>From
+            <select id="fromSelect"></select>
+          </label>
+          <label>To
+            <select id="toSelect"></select>
+          </label>
+        </div>
+        <label>Amount
+          <input id="amountInput" type="number" min="1" placeholder="200" />
+        </label>
+        <label>Note
+          <input id="noteInput" placeholder="Rent, salary, tax, property, etc." />
+        </label>
+        <button id="sendPaymentBtn" class="primary wide">Record Payment</button>
+        <div class="quick-actions">
+          <button data-action="salary" class="secondary">Pay $200 salary</button>
+          <button data-action="bankfee" class="secondary">Pay bank/tax</button>
+          <button data-action="bankpay" class="secondary">Bank pays player</button>
+        </div>
+        <h3>All balances</h3>
+        <div id="bankerBalances" class="balance-list"></div>
+        <div class="top-row small-gap">
+          <h3>Transaction history</h3>
+          <button id="resetGameBtn" class="danger">Reset game</button>
+        </div>
+        <div id="bankerHistory" class="history"></div>
+      </section>
+
+      <section id="playerCard" class="card hidden">
+        <div class="top-row">
+          <div>
+            <p class="eyebrow">Private Player View</p>
+            <h2 id="playerNameTitle">Player</h2>
+          </div>
+          <button class="ghost logoutBtn">Logout</button>
+        </div>
+        <div class="private-balance">
+          <span>Your Balance</span>
+          <strong id="playerBalance">$0</strong>
+        </div>
+        <p class="privacy-text">This screen only shows your balance and your own transactions.</p>
+        <h3>Your transaction history</h3>
+        <div id="playerHistory" class="history"></div>
+      </section>
+
+      <section id="toast" class="toast hidden"></section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
